@@ -324,15 +324,16 @@ ul, ol { list-style: none; }
 
 .hero__bottom {
   position: relative;
-  z-index: 3;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  z-index: 5;
+  display: flex;
   align-items: center;
+  gap: 18px;
   padding-top: 20px;
   font-size: 14px;
   font-weight: 500;
+  pointer-events: none;
 }
-.hero__bottom > span:last-child { text-align: right; }
+.hero__bottom > .hero__scroll { order: -1; pointer-events: auto; }
 
 .hero__scroll {
   display: grid;

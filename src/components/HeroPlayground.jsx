@@ -133,7 +133,8 @@ export default function HeroPlayground() {
     const setFloor = () => {
       W = root.clientWidth; H = root.clientHeight;
       const screenH = probe.current?.offsetHeight || window.innerHeight;
-      floor = Math.min(H, screenH) - 88;
+      // у самого низа экрана; на телефоне оставляем место под подписи
+      floor = Math.min(H, screenH) - (W < 640 ? 76 : 14);
     };
 
     const layout = () => {
