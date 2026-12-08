@@ -5,10 +5,10 @@ import { projects } from "../data/projects";
 export default function Works({ onOpenProject, heading = "Работы", showAllLink = false, id = "works" }) {
   const featured = projects.filter((p) => p.featured);
   return (
-    <section className="works" id={id}>
+    <section className="works" id={id} data-theme="dark">
       <div className="section-container">
         <div className="section-heading">
-          <span className="section-heading__eyebrow">Избранное</span>
+          <span className="eyebrow">Избранное</span>
           <h2>{heading}</h2>
         </div>
 

@@ -12,10 +12,10 @@ export const config = {
 };
 
 export const aboutPhotos = [
-  { src: "/images/me.jpeg", alt: "Евгений Горбунов" },
-  { src: "/images/about-2.jpeg", alt: "Евгений Горбунов, фото 2" },
-  { src: "/images/about-3.jpeg", alt: "Евгений Горбунов, фото 3" },
-  { src: "/images/about-4.jpeg", alt: "Евгений Горбунов, фото 4" },
-  { src: "/images/about-5.jpeg", alt: "Евгений Горбунов, фото 5" },
-  { src: "/images/about-6.jpeg", alt: "Евгений Горбунов, фото 6" },
+  { src: "/images/me/1.jpg", alt: "Евгений Горбунов" },
+  { src: "/images/me/2.jpg", alt: "Евгений Горбунов, фото 2" },
+  { src: "/images/me/3.jpg", alt: "Евгений Горбунов, фото 3" },
+  { src: "/images/me/4.jpg", alt: "Евгений Горбунов, фото 4" },
+  { src: "/images/me/5.jpg", alt: "Евгений Горбунов, фото 5" },
+  { src: "/images/me/6.jpg", alt: "Евгений Горбунов, фото 6" },
 ];

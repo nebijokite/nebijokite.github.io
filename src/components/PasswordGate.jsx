@@ -103,7 +103,7 @@ function PasswordGate({ project, onUnlock }) {
           <span className="password-gate__footer-dot" />
           <span>Закрытые материалы</span>
           <span className="password-gate__footer-line" />
-          <span>Maison Obscura</span>
+          <span>{project.title}</span>
         </div>
       </div>
     </div>

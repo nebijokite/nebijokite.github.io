@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Works from "../components/Works";
 import AboutSlider from "../components/AboutSlider";
@@ -11,19 +10,14 @@ export default function Home() {
 
   return (
     <>
-      <Header />
-
       <main>
         <Hero />
         <Works onOpenProject={setActiveProject} />
         <AboutSlider />
-        <Footer />
       </main>
+      <Footer />
 
-      <ProjectModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
+      <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
     </>
   );
 }

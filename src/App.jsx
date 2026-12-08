@@ -6,16 +6,16 @@ import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
     if (hash) {
-      requestAnimationFrame(() =>
+      const id = requestAnimationFrame(() =>
         document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" })
       );
-    } else {
-      window.scrollTo(0, 0);
+      return () => cancelAnimationFrame(id);
     }
-  }, [pathname, hash]);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pathname, hash, key]);
   return null;
 }
 

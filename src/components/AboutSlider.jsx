@@ -26,9 +26,9 @@ export default function AboutSlider() {
 
   return (
     <section id="about" className="about" data-theme="light" aria-roledescription="карусель" aria-label="Обо мне">
-      <h2 className="about__title">Обо мне</h2>
-      <div className="about__stage">
-        <button type="button" className="about__arrow" onClick={() => go(-1)} aria-label="Предыдущее фото">←</button>
+      <div className="section-container about__grid">
+        <h2 className="about__title">Обо мне</h2>
+
         <div
           className="about__frame"
           onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
@@ -50,9 +50,15 @@ export default function AboutSlider() {
             />
           </AnimatePresence>
         </div>
-        <button type="button" className="about__arrow" onClick={() => go(1)} aria-label="Следующее фото">→</button>
+
+        <div className="about__controls">
+          <button type="button" className="about__arrow" onClick={() => go(-1)} aria-label="Предыдущее фото">←</button>
+          <p className="about__count" aria-live="polite">
+            <span>{pad(i + 1)}</span> / {pad(total)}
+          </p>
+          <button type="button" className="about__arrow" onClick={() => go(1)} aria-label="Следующее фото">→</button>
+        </div>
       </div>
-      <p className="about__count" aria-live="polite">{pad(i + 1)} / {pad(total)}</p>
     </section>
   );
 }

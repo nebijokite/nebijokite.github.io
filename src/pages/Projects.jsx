@@ -9,35 +9,25 @@ export default function Projects() {
 
   return (
     <>
-      <div className="projects-page">
-        <main>
-          <section className="projects-archive">
-            <div className="section-container">
-              <div className="archive-heading">
-                <span>Архив</span>
-                <h1>Все работы</h1>
-              </div>
-
-              <div className="projects-grid">
-                {projects.map((project) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    onOpen={setActiveProject}
-                  />
-                ))}
-              </div>
+      <main>
+        <section className="projects-archive" data-theme="dark">
+          <div className="section-container">
+            <div className="archive-heading">
+              <span className="eyebrow">Архив</span>
+              <h1>Все работы</h1>
             </div>
-          </section>
-        </main>
 
-        <Footer />
-      </div>
+            <div className="projects-grid">
+              {projects.map((project) => (
+                <ProjectCard key={project.id} project={project} onOpen={setActiveProject} />
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+      <Footer />
 
-      <ProjectModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-      />
+      <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
     </>
   );
 }
