@@ -163,7 +163,7 @@ ul, ol { list-style: none; }
   position: relative;
   display: flex;
   min-height: 100svh;
-  padding: 112px 0 28px;
+  padding: 96px 0 28px;
   overflow: hidden;
   isolation: isolate;
   background: var(--white);
@@ -206,7 +206,7 @@ ul, ol { list-style: none; }
   z-index: 3;
   display: flex;
   flex-direction: column;
-  font-size: clamp(72px, 12.2vw, 196px);
+  font-size: clamp(72px, min(12.2vw, 20svh), 196px);
   font-weight: 800;
   line-height: 0.86;
   letter-spacing: -0.055em;
@@ -255,6 +255,7 @@ ul, ol { list-style: none; }
    HERO PLAYGROUND — падающие элементы
 ========================================================= */
 .pg-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.pg-probe { position: absolute; left: 0; top: 0; width: 0; height: 100svh; visibility: hidden; pointer-events: none; }
 
 .pg {
   position: absolute;
@@ -303,6 +304,15 @@ ul, ol { list-style: none; }
 .pg--ring { width: 82px; height: 82px; border-radius: 50%; border: 13px solid var(--graphite); box-shadow: 0 12px 24px rgba(24, 30, 70, 0.16); }
 .pg--dot { width: 36px; height: 36px; border-radius: 50%; background: var(--cobalt); box-shadow: 0 10px 20px rgba(40, 87, 217, 0.35); }
 .pg--bar { width: 132px; height: 36px; border-radius: 999px; background: linear-gradient(90deg, #8fa8ff, #c3a2ff 55%, #ffb7d6); box-shadow: 0 10px 22px rgba(60, 60, 140, 0.2); }
+
+/* невысокие экраны (ноутбуки): элементы компактнее */
+@media (min-width: 641px) and (max-height: 740px) {
+  .pg--chip { height: 42px; padding: 0 20px; font-size: 16px; }
+  .pg--orb { width: 68px; height: 68px; }
+  .pg--ring { width: 62px; height: 62px; border-width: 10px; }
+  .pg--dot { width: 28px; height: 28px; }
+  .pg--bar { width: 100px; height: 28px; }
+}
 
 @media (max-width: 640px) {
   .pg--desk { display: none; }

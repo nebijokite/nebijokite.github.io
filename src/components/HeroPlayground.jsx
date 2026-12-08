@@ -112,6 +112,7 @@ function solve(A, B, nx, ny, px, py, pen) {
 
 export default function HeroPlayground() {
   const layer = useRef(null);
+  const probe = useRef(null);
   const reduce = useReducedMotion();
 
   useEffect(() => {
@@ -128,9 +129,11 @@ export default function HeroPlayground() {
     let drag = null;       // { b, rx, ry, tx, ty }
     let raf = 0, last = 0, acc = 0, idle = 0, visible = true;
 
+    // пол = нижний край первого экрана (высота окна), а не всего блока
     const setFloor = () => {
       W = root.clientWidth; H = root.clientHeight;
-      floor = H - (W < 640 ? 96 : 108);
+      const screenH = probe.current?.offsetHeight || window.innerHeight;
+      floor = Math.min(H, screenH) - 88;
     };
 
     const layout = () => {
@@ -149,7 +152,9 @@ export default function HeroPlayground() {
     const slots = vis.map((_, i) => i).sort(() => Math.random() - 0.5);
     vis.forEach((b, i) => {
       const margin = b.L + b.r + 12;
-      const x = margin + ((slots[i] + 0.5) / vis.length) * (W - 2 * margin);
+      // на широком экране падаем правее, чтобы не закрывать текст слева
+      const x0 = W > 900 ? W * 0.38 : 0;
+      const x = x0 + margin + ((slots[i] + 0.5) / vis.length) * (W - x0 - 2 * margin);
       b.x = clamp(x + (Math.random() - 0.5) * 40, margin, W - margin);
       b.y = -70 - i * 110;
       b.a = (Math.random() - 0.5) * 1.2;
@@ -330,6 +335,7 @@ export default function HeroPlayground() {
 
   return (
     <div className="pg-layer" ref={layer} aria-hidden="true">
+      <div className="pg-probe" ref={probe} />
       {ITEMS.map((it, i) => (
         <div
           key={i}
