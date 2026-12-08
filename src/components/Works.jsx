@@ -8,7 +8,7 @@ export default function Works({ onOpenProject, heading = "Работы", showAll
     <section className="works" id={id} data-theme="dark">
       <div className="section-container">
         <div className="section-heading">
-          <span className="eyebrow">Избранное</span>
+          <span className="section-heading__eyebrow">Избранное</span>
           <h2>{heading}</h2>
         </div>
 
